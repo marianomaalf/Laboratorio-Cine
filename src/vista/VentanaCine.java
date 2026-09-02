@@ -28,18 +28,18 @@ public class VentanaCine extends JFrame {
     private JScrollPane pnlTablaCartelera;
     private JPanel pnlBotones;
     private JButton btnRegistrarPeli;
-    private JButton bntMostrarCatalogoButton;
+    private JButton btnMostrarFunciones;
     private JButton btnVenderBoleto;
-    private JButton btnAplicarPromocionButton;
+    private JButton btnAplicarPromocionCartelera;
     private JLabel txtCodDulceria;
     private JTextField txtNomDulceria;
     private JComboBox cbxTipoDulceria;
     private JTextField txtPrecioDulceria;
     private JTextArea txaDulceria;
     private JButton btnRegistarDulceria;
-    private JButton btnMostrarCatalogo;
+    private JButton btnMostrarCatalogoDulceria;
     private JButton btnVenderDulceria;
-    private JButton btnAplicarPromocion;
+    private JButton btnAplicarPromocionDulceria;
 
    private final CineServicio cineServicio = new CineServicio();
 
@@ -214,13 +214,81 @@ public class VentanaCine extends JFrame {
 
            }
 
+       });
 
+
+       btnMostrarFunciones.addActionListener(e -> actualizarCartelera());
+       btnMostrarCatalogoDulceria.addActionListener(e -> actualizarDulceria());
+
+       btnAplicarPromocionCartelera.addActionListener(e -> {
+
+           txaCartelera.setText("----- Promoción Estudiante -----");
+
+           for(FuncionPelicula pelicula : cineServicio.obtenerCartelera()){
+
+               double precioNormal = pelicula.calcularPrecio();
+               double precioPromocional= cineServicio.aplicarDescuentoPelicula(pelicula);
+               txaCartelera.append(String.format("%s\n Precio normal: $%.2f\n Precio Estudiante: $%.2f\n Ahorro :$%.2f\n Ahorro: $%.2f \n ---------------------\n\n", pelicula.getNombre(), precioNormal, precioPromocional, precioNormal- precioPromocional));
+
+           }
+
+       });
+
+       btnAplicarPromocionDulceria.addActionListener(e->{
+
+           txaDulceria.setText("----- Promoción Dulcería -----\n\n");
+
+           for (ProductoDulceria producto : cineServicio.obtenerDulceria()){
+               double precioNormal=producto.calcularPrecio();
+               double precioPromocional=cineServicio.aplicarDescuentoDulceria(producto);
+
+               txaDulceria.append(String.format("%s\n Tipo: $%.2f\n Precio Normal: $%.2f\n Precio Estudiante:$%.2f\n Ahorro: $%.2f \n ---------------------\n\n", producto.getNombre(), precioNormal, precioPromocional, precioNormal- precioPromocional));
+
+           }
 
        });
 
 
    }
 
+   private void actualizarCartelera(){
+       txaCartelera.setText("----- Cartelera -----\n\n");
+       for(FuncionPelicula pelicula : cineServicio.obtenerCartelera()){
+           txaCartelera.append(pelicula.getDetalle() + "\n\n");
+       }
+   }
+
+   private void actualizarDulceria(){
+       txaDulceria.setText("----- Dulceria -----\n\n");
+       for(ProductoDulceria producto : cineServicio.obtenerDulceria()){
+           txaDulceria.append(producto.getDetalle() + "\n\n");
+       }
+
+   }
+
+   private void limpiarCamposCartelera(){
+
+       txtCodigo.setText("");
+       txtTitulo.setText("");
+       txtDuracion.setText("");
+       txtSala.setText("");
+       txtCapacidad.setText("");
+       txtPrecioBase.setText("");
+       cbxFormato.setSelectedIndex(0);
+       txtPrecioBase.requestFocus();
+
+
+   }
+
+   private void limparCamposDulceria(){
+
+       txtCodDulceria.setText("");
+       txtNomDulceria.setText("");
+       txtPrecioDulceria.setText("");
+       cbxTipoDulceria.setSelectedIndex(0);
+       txtCodDulceria.requestFocus();
+
+   }
 
 
 }
